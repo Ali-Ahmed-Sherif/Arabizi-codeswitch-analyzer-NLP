@@ -22,3 +22,6 @@ checkpoints/
 # course material (not ours to publish)
 NLP_Final_Project.pdf
 data/interim/
+
+# notebooks built for Colab but not run yet (run copies live in collab_notebooks/)
+collab_notebooks/_unrun/
