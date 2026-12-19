@@ -1,0 +1,22 @@
+# LOCAL env (Python 3.10+): exploration and light preprocessing only, no torch.
+#   py -3.10 -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements.txt
+#
+# COLAB: torch, transformers, datasets, pandas, sklearn, matplotlib are preinstalled.
+# Training notebooks pip-install anything extra in their first cell.
+datasets>=2.19
+huggingface_hub>=0.23
+transformers>=4.40      # tokenizers only locally (inspecting subword splits)
+sentencepiece
+pandas>=2.0
+numpy
+scikit-learn
+matplotlib
+seaborn
+tqdm
+regex
+emoji>=2.0
+requests
+rapidfuzz              # fast string similarity for the Franco-Arabic aligner
+jupyter
+ipykernel

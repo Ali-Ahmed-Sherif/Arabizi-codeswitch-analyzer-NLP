@@ -1,0 +1,6 @@
+code,dataset,task,size,labels,script,dialect,main issues
+A,Haifa Arabizi,Language ID (token tags),"29,810 tokens / 2,642 sentences","arabizi, english, arabic, shared, other, french",Latin-heavy; Arabic script 9%,mixed: ~73% EGY / ~27% LEV (of marked),"source column swapped in sen file; shared = mostly NEs; ~0.5% noisy ""other""; 5 duplicate texts; few between-sentence switches"
+C,EESA,Sentiment,"4,100 comments (2,464/818/818)",pos 44% / neu 32% / neg 24%,100% Arabic script + Latin; Franco ≈ 0.2%,Egyptian (some other dialects),no header; multi-line comments; 148 self-translation flags; 7 near-duplicate pairs (3 across splits); URLs ⇒ neutral shortcut
+C2,ArSarcasm-v2 (egypt),Sentiment (extra),"2,981 tweets",neg 52% / neu 30% / pos 18%,Arabic only (2.7% with ≥2 English words),Egyptian (label),36% sarcastic; political Twitter; 12 conflicting duplicates; no code-switching
+B,NileChat arabizi-egy + LHV,Normalizer (Franco→Arabic),572K docs (≈166K pairable via LHV),—,Franco only; Arabic side must be joined from LHV,Egyptian,LLM-generated; lines align but words do not 1:1 (equal word count in 15% of lines)
+B2,arbml Arabizi_Transliteration,Normalizer (extra),"21,499 word pairs",—,Franco word → Arabic word,"mostly Levantine/Gulf conventions (8=ق, 9=ص, 6=ط)","1,599 duplicates; 2% spelling overlap with B; only 19% checked"

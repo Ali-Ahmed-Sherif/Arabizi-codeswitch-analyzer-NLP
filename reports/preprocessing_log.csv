@@ -1,0 +1,16 @@
+dataset,step,before,after,change,unit
+A,drop whitespace-only tokens,29810,29809,-1,tokens
+A,tag mapping (token count unchanged),29809,29809,0,tokens
+A,drop duplicate sentence texts,2642,2637,-5,sentences
+C,"cross-split duplicates, train",2464,2463,-1,comments
+C,"cross-split duplicates, dev",818,816,-2,comments
+C,"cross-split duplicates, test",818,818,0,comments
+C,drop comments empty after cleaning,4097,4097,0,comments
+C2,keep dialect == egypt,15548,2981,-12567,tweets
+C2,drop duplicate tweets with conflicting labels,2981,2957,-24,tweets
+C2,drop remaining exact duplicates,2957,2931,-26,tweets
+C2,drop tweets also in EESA,2931,2931,0,tweets
+C2,drop tweets empty after cleaning,2931,2931,0,tweets
+B2,drop empty pairs,21499,21499,0,pairs
+B2,drop wrong-script pairs,21499,21491,-8,pairs
+B2,"drop duplicate (franco, arabic) pairs",21491,19494,-1997,pairs

@@ -1,0 +1,24 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# secrets — never commit tokens
+.env
+*.token
+.huggingface/
+hf_token*
+
+# data and model weights
+data/raw/
+data/processed/*
+!data/processed/.gitkeep
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+
+# course material (not ours to publish)
+NLP_Final_Project.pdf
+data/interim/
