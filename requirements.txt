@@ -20,3 +20,4 @@ requests
 rapidfuzz              # fast string similarity for the Franco-Arabic aligner
 jupyter
 ipykernel
+gradio                 # interactive app (app/app.py)

@@ -80,3 +80,22 @@ def dialect_marker(tokens, tags):
     toks = {t.lower() for t, g in zip(tokens, tags) if g == 'arabizi'}
     e, l = bool(toks & EGY), bool(toks & LEV)
     return 'both' if e and l else 'egyptian' if e else 'levantine' if l else 'none'
+
+
+# ---------------------------------------------------------------- English written in Arabic letters (task 2)
+# Common English loanwords written in Arabic script on Egyptian social media. Keys are spelling-cleaned
+# (arabic_cleanup), so ة/ه and أ/ا variants all match. Ambiguous forms (e.g. كول = "cool" or "eat!") are left out.
+ARABIC_SCRIPT_ENGLISH = {
+    'لايك': 'like', 'لايكات': 'likes', 'ديسلايك': 'dislike', 'فيديو': 'video', 'فيديوهات': 'videos', 'شير': 'share',
+    'سبسكرايب': 'subscribe', 'بليز': 'please', 'اوكي': 'ok', 'سوري': 'sorry', 'ثانكس': 'thanks', 'يوتيوب': 'youtube',
+    'فيسبوك': 'facebook', 'انستجرام': 'instagram', 'انستا': 'insta', 'تيك': 'tik', 'لايف': 'live', 'بوست': 'post',
+    'كومنت': 'comment', 'كومنتات': 'comments', 'فانز': 'fans', 'تريند': 'trend', 'برفكت': 'perfect', 'نايس': 'nice',
+    'كيوت': 'cute', 'باي': 'bye', 'هاي': 'hi', 'ماتش': 'match', 'تيم': 'team', 'كابتن': 'captain', 'موبايل': 'mobile',
+    'لابتوب': 'laptop', 'سيلفي': 'selfie', 'ستوري': 'story', 'تشات': 'chat', 'براند': 'brand', 'اونلاين': 'online',
+    'ميكب': 'makeup', 'بلوجر': 'blogger', 'فلوجر': 'vlogger', 'ريفيو': 'review', 'بروفايل': 'profile', 'لينك': 'link',
+}
+
+
+def arabic_script_english(word):
+    """English word written in Arabic letters -> its English form, else None (e.g. 'لايك' -> 'like')."""
+    return ARABIC_SCRIPT_ENGLISH.get(arabic_cleanup(word))
