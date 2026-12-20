@@ -1,0 +1,117 @@
+# D_synth: SYNTHETIC Egyptian code-switching challenge set, written with an AI assistant (Claude), NOT collected from social media.
+# Purpose: test what the public datasets lack (Franco, Arabic script + English in one sentence, switching between sentences,
+# named entities, English written in Arabic letters, sarcasm). Gold labels follow docs/annotation_guidelines.md.
+# Format: SENTIMENT | tokens separated by spaces. SENTIMENT: P positive, N negative, U neutral.
+#   word=عربي   Franco (arabizi) word with its gold normalized Arabic form
+#   ^Word       named entity (any script), unchanged
+#   كلمة@eng    English loanword written in Arabic letters (tag arabic), with its English meaning
+#   ~word       laughter -> other
+#   other tokens: Latin letters -> english, Arabic script -> arabic, punctuation/emoji/digits -> other
+P | el=ال movie kanet=كانت gamda=جامده gedan=جدا 😍
+P | ^Mohamed ^Salah 3amel=عامل season tohfa=تحفه السنة دي 🔥
+N | el=ال service fel=في ال restaurant da=ده kan=كان wehesh=وحش awi=اوي , mesh=مش hanerga3=هنرجع tany=تاني .
+U | howa=هو el=ال episode el=ال gdida=جديده nazla=نازله emta=امتي ?
+P | الفيلم ده really amazing و التمثيل perfect 👏
+N | the ending was so bad و القصة مملة جدا .
+P | thank you ya=يا ^Amr على الفيديو ده , استفدت كتير .
+N | انا مش فاهم ليه الناس عاملة hype على الأغنية دي . honestly it is boring .
+U | ممكن تعملوا review لمسلسل ^Breaking ^Bad ؟
+P | ana=انا ba7eb=بحب el=ال channel di=دي gedan=جدا , keep going 💪
+N | wallahi=والله el=ال update el=ال gdid=جديد bayez=بايظ el=ال app kolo=كله . fix it please !
+P | اعملوا لايك@like و شير@share للفيديو ده , يستاهل ❤️
+N | الفيديو ده ديسلايك@dislike من غير تفكير , كله كدب .
+U | fe=في 7ad=حد 3aref=عارف el=ال match el=ال sa3a=الساعه kam=كام ?
+P | ^Amr ^Diab lessa=لسه el=ال hadaba=هضبه , the best wallahi=والله 😍
+N | el=ال traffic fel=في ال ^Tagamo3 kan=كان zeft=زفت enharda=النهارده 😤
+P | best concert ever ! ^Wegz kan=كان 3azama=عظمه 🔥🔥
+U | hal=هل fe=في discount 3al=علي el=ال order el=ال tany=تاني ?
+N | خدمة العملاء عند ^Vodafone سيئة جدا . I called three times and nobody answered .
+P | الحمد لله اخيرا نجحت 🎉 thank you everyone .
+N | mesh=مش ma32ool=معقول el=ال as3ar=اسعار bta3et=بتاعت ^Uber ba2et=بقت nar=نار .
+P | el=ال cake da=ده ta3mo=طعمه 7elw=حلو awi=اوي , definitely ordering again .
+U | the meeting is at 5 , متنساش تجيب الlaptop .
+N | ^Netflix نزلت مسلسل جديد بس msh=مش 3agebny=عاجبني خالص .
+P | ya=يا gama3a=جماعه el=ال video da=ده gamed=جامد gedan=جدا , shokran=شكرا ^Ahmed .
+N | el=ال referee zalamna=ظلمنا , ^Ahly kan=كان yestahal=يستاهل yeksab=يكسب 😡
+U | 7ad=حد garab=جرب el=ال course da=ده ? 3ayez=عايز a3raf=اعرف lw=لو worth it .
+P | الأكل كان delicious و الخدمة سريعة , ^Zooba من أحسن الأماكن .
+N | I really wanted to like it . بس بصراحة الفيلم ممل و طويل اوي .
+P | تحفة تحفة تحفة 😂😂 مش قادر من الضحك .
+U | e7na=احنا hanetkalem=هنتكلم 3an=عن el=ال project bokra=بكره fel=في ال meeting .
+N | so disappointed . el=ال order wesel=وصل met2akhar=متاخر w=و bared=بارد .
+P | ^Mo ^Salah is the king 👑 , rabena=ربنا ykhalih=يخليه .
+N | الفيديو كله clickbait , مفيش حاجة من اللي في العنوان .
+U | اللينك@link فين ؟ مش لاقيه في الdescription .
+P | best teacher ever , ^Mr ^Hany shar7o=شرحه wade7=واضح gedan=جدا .
+N | howa=هو leh=ليه kol=كل 7aga=حاجه fel=في ال balad=بلد di=دي ghalya=غاليه keda=كده ?
+P | اللايف@live امبارح كان جامد , مستنيين الجاي بقى .
+U | can someone explain el=ال part da=ده ? mesh=مش fahem=فاهم 7aga=حاجه .
+N | ^Etisalat el=ال network 3andohom=عندهم weak gedan=جدا fel=في ال ^Maadi .
+P | omg el=ال dress da=ده 7elw=حلو awi=اوي , men=من ^Zara ?
+U | الامتحان امتى ؟ the schedule mesh=مش wade7=واضح .
+N | ثانكس@thanks على ولا حاجة 🙄 , worst support ever .
+P | تسلم ايدك يا ^Chef , el=ال recipe tal3et=طلعت perfect .
+N | الماتش النهارده كان boring جدا و ^Ahly ماعملش حاجة .
+U | fe=في 7ad=حد ray7=رايح ^Alex el=ال weekend da=ده ?
+P | finally ! ^Egypt et2ahelet=اتاهلت lel=لل world cup 🇪🇬🎉
+N | el=ال mobile da=ده el=ال battery bta3to=بتاعته bteb2a=بتبقي zero ba3d=بعد sa3tein=ساعتين .
+P | مسلسل حلو اوي و ^Mona ^Zaki مبدعة as usual .
+U | please حد يقولي اسم الأغنية اللي في الآخر ؟
+N | kont=كنت mestaneyo=مستنيه yekon=يكون a7san=احسن men=من keda=كده , honestly disappointed .
+P | الحلقة دي best episode in the series , ضحكت لحد ما عيطت 😂
+U | ^Cairo ^Festival hayebda2=هيبدا emta=امتي ? 3ayzin=عايزين ne7gez=نحجز tickets .
+N | ana=انا zhe2t=زهقت men=من el=ال ads el=ال kteer=كتير di=دي 😒
+P | الكوتش@coach ده عسل بجد , explained everything clearly .
+N | the delivery guy kan=كان rude gedan=جدا , mesh=مش hatlob=هطلب tany=تاني .
+U | 3amla=عامله eh=ايه ya=يا ^Nour ? long time !
+P | ^Tamer ^Hosny el=ال album el=ال gdid=جديد tohfa=تحفه , specially el=ال song el=ال talta=تالته .
+N | الأسعار في ^Carrefour بقت crazy , كل حاجة غليت .
+U | ana=انا mesh=مش 3aref=عارف a5tar=اختار ^iPhone wala=ولا ^Samsung . any advice ?
+P | el=ال team kollo=كله kan=كان helpful gedan=جدا , thank you guys 🙏
+N | خلاص مبقتش اتفرج على البرنامج ده . the jokes are not funny anymore .
+P | rabena=ربنا ywaf2ak=يوفقك ya=يا ^Kareem , you deserve it ❤️
+U | ^Uber wala=ولا ^Careem a7san=احسن fel=في ال ^Cairo ?
+N | el=ال exam kan=كان sa3b=صعب awi=اوي w=و el=ال time mesh=مش kefaya=كفايه .
+P | الستوري@story بتاعتك النهارده عسل اوي 😍
+N | el=ال internet bta3=بتاع ^WE wa2e3=واقع men=من embare7=امبارح 😤
+U | الكورس ده online ولا offline ؟
+P | I love this song ! كل ما اسمعها افتكر ايام الجامعة .
+N | wallahi=والله mesh=مش fahma=فاهمه el=ال dawsha=دوشه di=دي 3ala=علي eh=ايه , boring movie .
+P | الشغل مع ^Ahmed كان experience حلوة جدا , learned a lot .
+U | howa=هو el=ال concert fe=في ^Zamalek wala=ولا ^Tagamo3 ?
+N | المذيع ده annoying جدا , بيقاطع الضيف كل شوية .
+P | ya=يا salam=سلام 3ala=علي el=ال view da=ده 😍 ^Dahab never disappoints .
+U | 7ad=حد 3ando=عنده el=ال notes bta3et=بتاعت el=ال lecture embare7=امبارح ?
+N | الفلوس راحت على الفاضي , the product broke after one week .
+P | omg el=ال baby da=ده cute gedan=جدا 🥰
+U | ^Sherine nazelet=نزلت album gdid=جديد ?
+N | el=ال ending baye5=بايخ , mesh=مش ma32ool=معقول keda=كده ! the writers ruined it .
+P | best day ever ! 5alasna=خلصنا el=ال graduation project ⭐
+U | momken=ممكن te7gezly=تحجزلي table l=ل 4 people fe=في ^Zooba ?
+N | الprice غالي اوي بالنسبة للquality دي .
+P | الحلقة كانت funny جدا و ^Ahmed ^Helmy كان رهيب .
+N | mesh=مش fahem=فاهم ezay=ازاي ^Real ^Madrid 5eseret=خسرت el=ال match da=ده 😭
+U | where can I find el=ال subtitles bta3et=بتاعت el=ال episode di=دي ?
+P | شكرا على الشرح الواضح , now I understand everything .
+N | ana=انا zah2ana=زهقانه men=من el=ال quarantine 😩 bored to death .
+P | el=ال hotel kan=كان clean w=و el=ال staff kanoo=كانوا zay=زي el=ال fol=فل .
+U | ^Ramadan 3ala=علي el=ال bab=باب , fe=في 7ad=حد 3amel=عامل plans ?
+N | الفيديو ده فيه misinformation كتير , please double check .
+P | صوت ^Hamaki حلو اوي في اللايف@live امبارح .
+N | ana=انا msh=مش 3agebny=عاجبني el=ال design el=ال gdid=جديد bta3=بتاع el=ال app , kan=كان a7san=احسن zaman=زمان .
+U | الماتش هيتذاع على channel ايه ؟
+P | yalla=يلا ya=يا ^Ahly 🦅 , champions !
+N | I waited two hours . و في الآخر قالولي مفيش appointments النهارده .
+P | ^Fayrouz صوتها relaxing جدا الصبح ☕
+U | fe=في 7ad=حد bye3raf=بيعرف ye3mel=يعمل edit lel=لل videos ?
+N | el=ال hotel kan=كان dirty w=و el=ال food kan=كان wehesh=وحش . never again .
+P | كل سنة و انتو طيبين 🌙 , ^Ramadan kareem=كريم !
+N | el=ال teacher da=ده mesh=مش bey3raf=بيعرف yeshra7=يشرح , el=ال class kolo=كله nayem=نايم 😴
+U | does anyone know if el=ال ^Metro shaghal=شغال enharda=النهارده ?
+P | الأغنية دي vibe بجد 🎶 , on repeat .
+N | ^Instagram ba2a=بقي kolo=كله ads , mafish=مفيش ay=اي content 3edel=عدل .
+P | ~hahaha el=ال meme da=ده gamed=جامد 😂 ^Ahmed 5od=خد balak=بالك .
+N | ~ههههه حلو اوي ده 🙄 , the worst idea ever .
+U | ^Google ^Maps bete2ol=بتقول 20 minutes , we will be late .
+P | el=ال nas=ناس fel=في ال gym motawa3a=متعاونه gedan=جدا , great vibes .
+N | الwifi في الجامعة زفت , مش عارف احمل اي lecture .

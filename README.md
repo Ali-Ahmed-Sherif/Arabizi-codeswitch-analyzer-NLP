@@ -33,7 +33,8 @@ sentiment:  positive
 | B2 | arbml Arabizi_Transliteration (real Franco, Levantine) | normalizer, extra test |
 | C | EESA: Egyptian Arabic–English code-switched YouTube comments | sentiment |
 | C2 | ArSarcasm-v2, Egyptian rows | extra sentiment data (kept: better on C dev) |
-| D | Self-annotated Egyptian code-switching sample, see [`docs/annotation_guidelines.md`](docs/annotation_guidelines.md) | final test |
+| D_synth | **Synthetic** challenge set: 108 Egyptian code-switched posts (1,070 tokens) **written with an AI assistant** with gold tags, normalized forms and sentiment (`data/annotation/`). Not collected from social media | final test (challenge set) |
+| D | Real posts collected and annotated by the team with [`docs/annotation_guidelines.md`](docs/annotation_guidelines.md); pre-annotated by notebook 08, corrected by hand | final test (when available) |
 
 Raw and processed data are not in the repo (licences, size). Notebooks 01–02 and 02b rebuild them.
 
@@ -46,7 +47,8 @@ Raw and processed data are not in the repo (licences, size). Notebooks 01–02 a
 | Model 1, no char features (run 1) | 0.807 | 0.897 | 0.821 | 0.437 |
 | Model 1, + char-CNN (run 2) | 0.879 | 0.941 | 0.908 | 0.576 |
 | Model 2, XLM-R (run 5) | 0.924 (retrained copy used in the pipeline: 0.913) | 0.960 | 0.932 | 0.754 |
-| Model 3, multitask (runs 8/9) | *notebook 07* | | | |
+| Model 3, multitask (run 8) | **0.927** | 0.961 | 0.930 | 0.769 |
+| Model 3, multitask with Arabic cleanup (run 9) | 0.923 | 0.960 | 0.928 | 0.753 |
 
 **Sentiment** (C test, macro-F1; training data C + C2)
 
@@ -54,7 +56,7 @@ Raw and processed data are not in the repo (licences, size). Notebooks 01–02 a
 |---|---|---|
 | Model 1 | 0.736 (run 3) | 0.759 (run 4) |
 | Model 2, XLM-R | 0.840 (run 6) | 0.851 (run 7) |
-| Model 3, multitask | *run 8* | *run 9* |
+| Model 3, multitask | 0.837 (run 8) | 0.840 (run 9) |
 
 **Normalizer** (Franco → Arabic, words never seen in training)
 
@@ -62,6 +64,8 @@ Raw and processed data are not in the repo (licences, size). Notebooks 01–02 a
 |---|---|---|---|---|
 | B test (Egyptian) | 0.646 | 0.090 | 0.709 | 0.881 |
 | B2 test (real Franco, Levantine) | 0.530 | 0.143 | 0.558 | 0.814 |
+
+**Multitask vs separate (Model 3 vs Model 2).** One shared encoder does both tasks as well as two separate fine-tunes: language ID +1.3 (0.927 vs 0.913 for the retrained run 5), sentiment −0.3 (off) and −1.0 (on), with half the total parameters.
 
 **Ablations.** Char features: +7.2 macro-F1 for Model 1 language ID, all of it on words the vocabulary doesn't know (accuracy on unknown words 0.73 → 0.86). Normalization: +2.3 (Model 1) and +1.1 (XLM-R) on EESA, within run-to-run variation. EESA has Franco in only ~5% of comments, so the self-annotated set D is the real test.
 
@@ -79,13 +83,16 @@ collab_notebooks/     Google Colab notebooks (T4 GPU), executed copies with outp
   06   normalizer continued + frozen, normalization pipeline, runs 4 and 7 (normalization on)
   07   Model 3 multitask (runs 8, 9) vs Model 2
   08   live demonstration, Gradio app, pre-annotation of dataset D
+  09   final evaluation on D (synthetic and/or real): language ID by script and switch point, normalization, sentiment off vs on, agreement
 src/
   m1_transformer.py   Model 1 (all Transformer parts by hand)
   text_utils.py       cleaning, script detection, Arabic spelling cleanup, dialect markers, Arabic-script English
   align.py            Franco ↔ Arabic word aligner for the normalizer data
-  pipeline.py         end-to-end inference for the three models
+  pipeline.py         end-to-end inference for the three models (+ ablation variants for evaluation)
+  d_synth.py          builds the synthetic challenge set D_synth from its annotated source text
 app/app.py            Gradio app (analyze with one model, or compare all three)
 docs/                 annotation guidelines for dataset D
+data/annotation/      D_synth (synthetic challenge set: source + posts/tokens CSVs)
 reports/              figures and result tables
 ```
 
@@ -102,4 +109,5 @@ Every run uses seed 42. Test sets are never used for training or for choosing hy
 - A mixes Egyptian and Levantine Arabizi (~27% of dialect-marked sentences are Levantine), and its `ne` tag comes from a noisy "shared" label.
 - The normalizer is trained on **LLM-transliterated** Franco. Its errors are mostly vowels and similar-sounding letters; Latin-script names that the tagger marks as Franco get "normalized" wrongly.
 - EESA contains very little Franco, so the normalization ablation can only be measured properly on D.
+- D_synth is synthetic: written and labelled with an AI assistant (one set of labels, no inter-annotator agreement). Results on it show behaviour on targeted phenomena (Franco, switch points, names), not performance on real social-media text.
 - Model selection used one seed; differences of 1–2 points on 818 test comments are within run-to-run variation.

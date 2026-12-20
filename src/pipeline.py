@@ -72,7 +72,7 @@ MODEL_NAMES = {'m1': 'Model 1: Transformer from scratch', 'm2': 'Model 2: XLM-R 
 
 
 class Analyzer:
-    def __init__(self, root, device=None, xlmr_name='xlm-roberta-base', build_encoder=None):
+    def __init__(self, root, device=None, xlmr_name='xlm-roberta-base', build_encoder=None, variants=False):
         """root: project folder containing data/processed and runs. build_encoder: optional factory for a (tiny) encoder in tests."""
         self.root = Path(root)
         self.runs = self.root / 'runs'
@@ -88,6 +88,14 @@ class Analyzer:
                 fn(); self.available.append(key)
             except Exception as e:            # a missing checkpoint disables that model only
                 self.missing[key] = f'{type(e).__name__}: {e}'
+        # ablation variants for evaluation: m1_nochar (run 1), m1_off (run 3, normalization off), m3_off (run 8)
+        self.variants = []
+        if variants:
+            for key, fn in [('m1_nochar', self._load_m1_nochar), ('m1_off', self._load_m1_off), ('m3_off', self._load_m3_off)]:
+                try:
+                    fn(); self.variants.append(key)
+                except Exception as e:
+                    self.missing[key] = f'{type(e).__name__}: {e}'
 
     # ------------------------------------------------------------ loading
     def _sel(self, group):
@@ -118,6 +126,35 @@ class Analyzer:
         self.m1_sent = m1.SentenceClassifier(len(self.sents), vocab_size=len(self.sent_wv), pad_id=0,
                                              n_chars=len(self.sent_cv) if self.m1_char else None, max_len=MAX_SENT_TOK + 8, **ck['model_cfg'])
         self.m1_sent.load_state_dict(ck['state_dict']); self.m1_sent.to(self.device).eval()
+
+    def _load_m1_nochar(self):
+        ck = torch.load(self.runs / self._sel('run1_lid_m1_nochar') / 'best.pt', map_location='cpu')
+        self.m1_lid_nochar = m1.TokenTagger(len(self.tags), vocab_size=len(self.lid_wv), pad_id=0, n_chars=None, max_len=MAX_WORDS + 8, **ck['model_cfg'])
+        self.m1_lid_nochar.load_state_dict(ck['state_dict']); self.m1_lid_nochar.to(self.device).eval()
+
+    def _load_m1_off(self):
+        # run 3 vocabulary is rebuilt from its (raw, not normalized) training text, exactly as in notebook 05
+        choice = self.runs / 'sentiment_training_data.json'
+        use_c2 = 'C2' in (json.load(open(choice))['sentiment_training_data'] if choice.exists() else 'C train + C2 egypt')
+        texts = list(pd.read_json(self.data / 'C_sent_train.jsonl', lines=True).text)
+        if use_c2:
+            texts += list(pd.read_json(self.data / 'C2_sent_egypt.jsonl', lines=True).text)
+        toks = [tokenize(t.lower()) for t in texts]
+        self.off_wv = Vocab(collections.Counter(w for s in toks for w in s), min_freq=2)
+        self.off_cv = Vocab(collections.Counter(ch for s in toks for w in s for ch in w))
+        ck = torch.load(self.runs / self._sel('run3_sent_m1') / 'best.pt', map_location='cpu')
+        self.off_char = ck['char_feats']
+        self.m1_sent_off = m1.SentenceClassifier(len(self.sents), vocab_size=len(self.off_wv), pad_id=0,
+                                                 n_chars=len(self.off_cv) if self.off_char else None, max_len=MAX_SENT_TOK + 8, **ck['model_cfg'])
+        self.m1_sent_off.load_state_dict(ck['state_dict']); self.m1_sent_off.to(self.device).eval()
+
+    def _load_m3_off(self):
+        from transformers import AutoModel
+        ck = torch.load(self.runs / 'run8_multitask' / 'best_model.pt', map_location='cpu')
+        enc = self.build_encoder() if self.build_encoder else AutoModel.from_pretrained(ck.get('model_name', self.xlmr_name))
+        self.m3_off = MultiTaskXLMR(enc, len(self.tags), len(self.sents))
+        self.m3_off.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in ck['state_dict'].items()})
+        self.m3_off.to(self.device).eval()
 
     def _load_m2(self):
         from transformers import AutoTokenizer, AutoModelForTokenClassification, AutoModelForSequenceClassification
@@ -153,18 +190,24 @@ class Analyzer:
 
     @torch.no_grad()
     def tag(self, words, key):
+        """key: m1 (run 2, char-CNN), m1_nochar (run 1), m2 (run 5), m3 (run 9), m3_off (run 8)."""
         if not words:
             return []
-        if key == 'm1':
+        if key in ('m1', 'm1_nochar'):
             low = [w.lower() for w in words[:MAX_WORDS]]
             ids = torch.tensor([self.lid_wv.encode(low)], device=self.device)
-            chars = [self.lid_cv.encode(list(w[:MAX_CHARS])) or [self.lid_cv.unk] for w in low]
-            ch = torch.zeros((1, len(low), max(len(c) for c in chars)), dtype=torch.long, device=self.device)
-            for j, c in enumerate(chars):
-                ch[0, j, :len(c)] = torch.tensor(c)
-            pred = self.m1_lid(ids, ch)[0].argmax(-1).tolist()
+            if key == 'm1_nochar':
+                pred = self.m1_lid_nochar(ids, None)[0].argmax(-1).tolist()
+            else:
+                chars = [self.lid_cv.encode(list(w[:MAX_CHARS])) or [self.lid_cv.unk] for w in low]
+                ch = torch.zeros((1, len(low), max(len(c) for c in chars)), dtype=torch.long, device=self.device)
+                for j, c in enumerate(chars):
+                    ch[0, j, :len(c)] = torch.tensor(c)
+                pred = self.m1_lid(ids, ch)[0].argmax(-1).tolist()
             return [self.tags[k] for k in pred] + ['other'] * (len(words) - len(low))
-        return self._tags_xlmr(words, self.m2_lid if key == 'm2' else self.m3, multitask=(key == 'm3'))
+        if key == 'm2':
+            return self._tags_xlmr(words, self.m2_lid)
+        return self._tags_xlmr(words, self.m3 if key == 'm3' else self.m3_off, multitask=True)
 
     @torch.no_grad()
     def normalize_franco(self, word, k=5):
@@ -196,22 +239,31 @@ class Analyzer:
         pieces.append(text[last:])
         return ''.join(pieces), rows
 
+    def _m1_sent(self, text, model, wv, cv, use_char):
+        toks = tokenize(text.lower())[:MAX_SENT_TOK] or ['<unk>']
+        ids = torch.tensor([wv.encode(toks)], device=self.device)
+        ch = None
+        if use_char:
+            chars = [cv.encode(list(w[:MAX_CHARS])) or [cv.unk] for w in toks]
+            ch = torch.zeros((1, len(toks), max(len(c) for c in chars)), dtype=torch.long, device=self.device)
+            for j, c in enumerate(chars):
+                ch[0, j, :len(c)] = torch.tensor(c)
+        return model(ids, ch)[0]
+
     @torch.no_grad()
     def sentiment(self, text, key):
+        """key: m1 (run 4, normalized input), m1_off (run 3, raw input), m2 (run 7), m3 (run 9), m3_off (run 8)."""
         if key == 'm1':
-            toks = tokenize(text.lower())[:MAX_SENT_TOK] or ['<unk>']
-            ids = torch.tensor([self.sent_wv.encode(toks)], device=self.device)
-            ch = None
-            if self.m1_char:
-                chars = [self.sent_cv.encode(list(w[:MAX_CHARS])) or [self.sent_cv.unk] for w in toks]
-                ch = torch.zeros((1, len(toks), max(len(c) for c in chars)), dtype=torch.long, device=self.device)
-                for j, c in enumerate(chars):
-                    ch[0, j, :len(c)] = torch.tensor(c)
-            logits = self.m1_sent(ids, ch)[0]
+            logits = self._m1_sent(text, self.m1_sent, self.sent_wv, self.sent_cv, self.m1_char)
+        elif key == 'm1_off':
+            logits = self._m1_sent(text, self.m1_sent_off, self.off_wv, self.off_cv, self.off_char)
         else:
             enc = self.xtok(text, truncation=True, max_length=256, return_tensors='pt')
             ids, att = enc['input_ids'].to(self.device), enc['attention_mask'].to(self.device)
-            logits = (self.m2_sent(input_ids=ids, attention_mask=att).logits if key == 'm2' else self.m3(ids, att, 'sent'))[0]
+            if key == 'm2':
+                logits = self.m2_sent(input_ids=ids, attention_mask=att).logits[0]
+            else:
+                logits = (self.m3 if key == 'm3' else self.m3_off)(ids, att, 'sent')[0]
         p = torch.softmax(logits.float(), -1).tolist()
         return self.sents[max(range(len(p)), key=p.__getitem__)], dict(zip(self.sents, p))
 

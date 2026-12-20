@@ -1,0 +1,109 @@
+﻿post_id,text,sentiment,dialect,source,annotator
+S001,el movie kanet gamda gedan 😍,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S002,Mohamed Salah 3amel season tohfa السنة دي 🔥,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S003,"el service fel restaurant da kan wehesh awi, mesh hanerga3 tany.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S004,howa el episode el gdida nazla emta?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S005,الفيلم ده really amazing و التمثيل perfect 👏,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S006,the ending was so bad و القصة مملة جدا.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S007,"thank you ya Amr على الفيديو ده, استفدت كتير.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S008,انا مش فاهم ليه الناس عاملة hype على الأغنية دي. honestly it is boring.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S009,ممكن تعملوا review لمسلسل Breaking Bad؟,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S010,"ana ba7eb el channel di gedan, keep going 💪",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S011,wallahi el update el gdid bayez el app kolo. fix it please!,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S012,"اعملوا لايك و شير للفيديو ده, يستاهل ❤️",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S013,"الفيديو ده ديسلايك من غير تفكير, كله كدب.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S014,fe 7ad 3aref el match el sa3a kam?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S015,"Amr Diab lessa el hadaba, the best wallahi 😍",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S016,el traffic fel Tagamo3 kan zeft enharda 😤,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S017,best concert ever! Wegz kan 3azama 🔥🔥,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S018,hal fe discount 3al el order el tany?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S019,خدمة العملاء عند Vodafone سيئة جدا. I called three times and nobody answered.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S020,الحمد لله اخيرا نجحت 🎉 thank you everyone.,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S021,mesh ma32ool el as3ar bta3et Uber ba2et nar.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S022,"el cake da ta3mo 7elw awi, definitely ordering again.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S023,"the meeting is at 5, متنساش تجيب الlaptop.",neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S024,Netflix نزلت مسلسل جديد بس msh 3agebny خالص.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S025,"ya gama3a el video da gamed gedan, shokran Ahmed.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S026,"el referee zalamna, Ahly kan yestahal yeksab 😡",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S027,7ad garab el course da? 3ayez a3raf lw worth it.,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S028,"الأكل كان delicious و الخدمة سريعة, Zooba من أحسن الأماكن.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S029,I really wanted to like it. بس بصراحة الفيلم ممل و طويل اوي.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S030,تحفة تحفة تحفة 😂😂 مش قادر من الضحك.,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S031,e7na hanetkalem 3an el project bokra fel meeting.,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S032,so disappointed. el order wesel met2akhar w bared.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S033,"Mo Salah is the king 👑, rabena ykhalih.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S034,"الفيديو كله clickbait, مفيش حاجة من اللي في العنوان.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S035,اللينك فين؟ مش لاقيه في الdescription.,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S036,"best teacher ever, Mr Hany shar7o wade7 gedan.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S037,howa leh kol 7aga fel balad di ghalya keda?,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S038,"اللايف امبارح كان جامد, مستنيين الجاي بقى.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S039,can someone explain el part da? mesh fahem 7aga.,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S040,Etisalat el network 3andohom weak gedan fel Maadi.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S041,"omg el dress da 7elw awi, men Zara?",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S042,الامتحان امتى؟ the schedule mesh wade7.,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S043,"ثانكس على ولا حاجة 🙄, worst support ever.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S044,"تسلم ايدك يا Chef, el recipe tal3et perfect.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S045,الماتش النهارده كان boring جدا و Ahly ماعملش حاجة.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S046,fe 7ad ray7 Alex el weekend da?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S047,finally! Egypt et2ahelet lel world cup 🇪🇬🎉,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S048,el mobile da el battery bta3to bteb2a zero ba3d sa3tein.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S049,مسلسل حلو اوي و Mona Zaki مبدعة as usual.,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S050,please حد يقولي اسم الأغنية اللي في الآخر؟,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S051,"kont mestaneyo yekon a7san men keda, honestly disappointed.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S052,"الحلقة دي best episode in the series, ضحكت لحد ما عيطت 😂",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S053,Cairo Festival hayebda2 emta? 3ayzin ne7gez tickets.,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S054,ana zhe2t men el ads el kteer di 😒,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S055,"الكوتش ده عسل بجد, explained everything clearly.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S056,"the delivery guy kan rude gedan, mesh hatlob tany.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S057,3amla eh ya Nour? long time!,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S058,"Tamer Hosny el album el gdid tohfa, specially el song el talta.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S059,"الأسعار في Carrefour بقت crazy, كل حاجة غليت.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S060,ana mesh 3aref a5tar iPhone wala Samsung. any advice?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S061,"el team kollo kan helpful gedan, thank you guys 🙏",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S062,خلاص مبقتش اتفرج على البرنامج ده. the jokes are not funny anymore.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S063,"rabena ywaf2ak ya Kareem, you deserve it ❤️",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S064,Uber wala Careem a7san fel Cairo?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S065,el exam kan sa3b awi w el time mesh kefaya.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S066,الستوري بتاعتك النهارده عسل اوي 😍,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S067,el internet bta3 WE wa2e3 men embare7 😤,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S068,الكورس ده online ولا offline؟,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S069,I love this song! كل ما اسمعها افتكر ايام الجامعة.,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S070,"wallahi mesh fahma el dawsha di 3ala eh, boring movie.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S071,"الشغل مع Ahmed كان experience حلوة جدا, learned a lot.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S072,howa el concert fe Zamalek wala Tagamo3?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S073,"المذيع ده annoying جدا, بيقاطع الضيف كل شوية.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S074,ya salam 3ala el view da 😍 Dahab never disappoints.,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S075,7ad 3ando el notes bta3et el lecture embare7?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S076,"الفلوس راحت على الفاضي, the product broke after one week.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S077,omg el baby da cute gedan 🥰,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S078,Sherine nazelet album gdid?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S079,"el ending baye5, mesh ma32ool keda! the writers ruined it.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S080,best day ever! 5alasna el graduation project ⭐,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S081,momken te7gezly table l 4 people fe Zooba?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S082,الprice غالي اوي بالنسبة للquality دي.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S083,الحلقة كانت funny جدا و Ahmed Helmy كان رهيب.,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S084,mesh fahem ezay Real Madrid 5eseret el match da 😭,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S085,where can I find el subtitles bta3et el episode di?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S086,"شكرا على الشرح الواضح, now I understand everything.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S087,ana zah2ana men el quarantine 😩 bored to death.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S088,el hotel kan clean w el staff kanoo zay el fol.,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S089,"Ramadan 3ala el bab, fe 7ad 3amel plans?",neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S090,"الفيديو ده فيه misinformation كتير, please double check.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S091,صوت Hamaki حلو اوي في اللايف امبارح.,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S092,"ana msh 3agebny el design el gdid bta3 el app, kan a7san zaman.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S093,الماتش هيتذاع على channel ايه؟,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S094,"yalla ya Ahly 🦅, champions!",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S095,I waited two hours. و في الآخر قالولي مفيش appointments النهارده.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S096,Fayrouz صوتها relaxing جدا الصبح ☕,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S097,fe 7ad bye3raf ye3mel edit lel videos?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S098,el hotel kan dirty w el food kan wehesh. never again.,negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S099,"كل سنة و انتو طيبين 🌙, Ramadan kareem!",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S100,"el teacher da mesh bey3raf yeshra7, el class kolo nayem 😴",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S101,does anyone know if el Metro shaghal enharda?,neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S102,"الأغنية دي vibe بجد 🎶, on repeat.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S103,"Instagram ba2a kolo ads, mafish ay content 3edel.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S104,hahaha el meme da gamed 😂 Ahmed 5od balak.,positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S105,"ههههه حلو اوي ده 🙄, the worst idea ever.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S106,"Google Maps bete2ol 20 minutes, we will be late.",neutral,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S107,"el nas fel gym motawa3a gedan, great vibes.",positive,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
+S108,"الwifi في الجامعة زفت, مش عارف احمل اي lecture.",negative,egyptian,synthetic (written with an AI assistant),AI-generated gold labels
