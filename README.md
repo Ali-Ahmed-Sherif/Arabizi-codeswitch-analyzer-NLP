@@ -65,6 +65,10 @@ Raw and processed data are not in the repo (licences, size). Notebooks 01–02 a
 | B test (Egyptian) | 0.646 | 0.090 | 0.709 | 0.881 |
 | B2 test (real Franco, Levantine) | 0.530 | 0.143 | 0.558 | 0.814 |
 
+**Synthetic challenge set D_synth** (notebook 09): language ID macro-F1 0.696 / 0.834 / 0.905 / **0.930** (Model 1 no char / + char / Model 2 / Model 3); accuracy on the first word after a switch **within** a sentence 0.63 / 0.84 / 0.86 / 0.89; sentiment macro-F1 Model 1 0.574 → 0.589, Model 2 0.873 (on), Model 3 **0.593 → 0.766** with normalization; normalizer 0.636 word accuracy (64 of 327 Franco words are a standalone `el`, always written `الي`).
+
+Full write-up: [`docs/report.md`](docs/report.md).
+
 **Multitask vs separate (Model 3 vs Model 2).** One shared encoder does both tasks as well as two separate fine-tunes: language ID +1.3 (0.927 vs 0.913 for the retrained run 5), sentiment −0.3 (off) and −1.0 (on), with half the total parameters.
 
 **Ablations.** Char features: +7.2 macro-F1 for Model 1 language ID, all of it on words the vocabulary doesn't know (accuracy on unknown words 0.73 → 0.86). Normalization: +2.3 (Model 1) and +1.1 (XLM-R) on EESA, within run-to-run variation. EESA has Franco in only ~5% of comments, so the self-annotated set D is the real test.

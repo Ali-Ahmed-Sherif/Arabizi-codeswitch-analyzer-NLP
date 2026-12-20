@@ -30,6 +30,8 @@ def parse_unit(u):
     if '@' in u:
         w, eng = u.split('@', 1)
         return w, 'arabic', arabic_cleanup(w), eng
+    if not re.search(r'\w', u):      # no letters/digits at all: punctuation (incl. Arabic ؟ ،) and emoji
+        return u, 'other', u, ''
     if LAT.search(u):                 # includes mixed tokens like الlaptop: tagged by their English content
         return u, 'english', u, ''
     if AR.search(u):
