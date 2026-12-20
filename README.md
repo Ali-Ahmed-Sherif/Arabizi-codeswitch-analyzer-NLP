@@ -1,117 +1,157 @@
-# Cross-Lingual Code-Switching Analyzer: Egyptian Arabic / Franco (Arabizi) / English
+# Cross-Lingual Code-Switching Analyzer
 
-NLP course final project, **Option 1**. Given a social-media sentence that mixes Arabic script, Franco (Arabic written in Latin letters and digits: `3`=ع, `7`=ح, `2`=ء/ق, `5`=خ) and English, the system outputs:
+An NLP system for Egyptian social-media text that mixes **Arabic script**, **Franco (Arabizi)** and **English**. For every post it gives a **language tag per word**, **normalizes Franco into Arabic script**, and predicts the **sentiment**. It compares a **Transformer built from scratch**, **fine-tuned XLM-R** and a **multitask XLM-R**, and includes an **interactive app** connected to the trained models.
 
-1. **Word-level language ID**: one tag per token: `arabic`, `arabizi`, `english`, `ne` (named entity), `other`
-2. **Normalization**: Franco → Arabic script, Arabic spelling variants unified, English and names unchanged (English written in Arabic letters is detected, e.g. لايك → *like*)
-3. **Sentiment** of the whole sentence: positive / neutral / negative
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white&labelColor=555)
+![PyTorch](https://img.shields.io/badge/PyTorch-from%20scratch-EE4C2C?logo=pytorch&logoColor=white&labelColor=555)
+![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Transformers-XLM--R-FFB000?labelColor=555)
+![Multitask](https://img.shields.io/badge/Multitask-shared%20encoder-8E24AA?labelColor=555)
+![Gradio](https://img.shields.io/badge/Gradio-live%20app-F97316?logo=gradio&logoColor=white&labelColor=555)
+![Colab](https://img.shields.io/badge/Google%20Colab-T4%20GPU-F9AB00?logo=googlecolab&logoColor=white&labelColor=555)
+![Tasks](https://img.shields.io/badge/Tasks-LID%20%C2%B7%20Normalization%20%C2%B7%20Sentiment-2E7D32?labelColor=555)
 
-```
-input:      el movie كانت gamda gedan
-tags:       arabizi english arabic arabizi arabizi
-normalized: ال movie كانت جامده جدا
-sentiment:  positive
-```
+> **Input:** `el movie كانت gamda gedan 😍`
+> **Tags:** arabizi · english · arabic · arabizi · arabizi · other
+> **Normalized:** `ال movie كانت جامده جدا 😍`
+> **Sentiment:** positive
 
-## Three modeling approaches
+🎬 **Live demo video** (the app running the trained models): [Google Drive](https://drive.google.com/file/d/1aJVy1-ZyJfD7GQ0uuLlBVEiJVsTaCXaV/view) · [`reports/demo/live_demo.mp4`](reports/demo/live_demo.mp4)
 
-| | Model 1: Transformer from scratch | Model 2: XLM-R, fine-tuned per task | Model 3: XLM-R multitask |
+📄 **Full report (PDF):** [`reports/report.pdf`](reports/report.pdf) · 🧪 **Notebooks:** [`collab_notebooks/`](collab_notebooks) · 🗂️ **Guidelines for the test set:** [`docs/annotation_guidelines.md`](docs/annotation_guidelines.md)
+
+---
+
+## Demo: the app running on the trained models
+
+**Analyze** (Model 3 shown): color-coded tag per word, the normalized form under each Franco word, sentiment with probabilities, and a per-word table with the beam-search candidates.
+
+![App: analyze](reports/figures/app_analyze_model3.png)
+
+**Compare all models** on the same sentence: the three models disagree on `gamed` (Model 2 says Franco, Models 1 and 3 say English).
+
+![App: compare](reports/figures/app_compare.png)
+
+<details><summary>Same sentence with Model 1 (Transformer from scratch)</summary>
+
+![App: Model 1](reports/figures/app_analyze_model1.png)
+</details>
+
+---
+
+## How it works
+
+![System overview](reports/figures/arch_system.png)
+
+1. **Language ID** tags every word (`arabic`, `arabizi`, `english`, `ne`, `other`): sequence labelling, one label per token.
+2. **Normalization:** words tagged `arabizi` go through a character-level encoder–decoder (beam search + an Egyptian word list); `arabic` words get spelling cleanup (أ/إ/آ→ا, ى→ي, ة→ه, `جداااا`→`جدا`); English written in Arabic letters is detected (`لايك` → *like*); English and names stay unchanged.
+3. **Sentiment** is predicted from the normalized text.
+
+---
+
+## The three models
+
+| | Model 1: Transformer from scratch | Model 2: XLM-R, separate fine-tunes | Model 3: XLM-R multitask |
 |---|---|---|---|
-| What | Attention, multi-head attention, positional encoding, encoder, decoder, padding and causal masks **written by hand** in PyTorch (`src/m1_transformer.py`, no `nn.Transformer*` / `nn.MultiheadAttention`) | `xlm-roberta-base` fine-tuned separately for token classification and sequence classification | One shared XLM-R encoder with a token head (language ID) and a sentence head (sentiment), trained jointly by alternating batches |
-| Tokenizer | Own word + character vocabularies built from the training split (`<pad>`, `<unk>`, `<s>`, `</s>`) | XLM-R SentencePiece (first subword of each word labelled, others `-100`) | same as Model 2 |
-| Language ID | encoder + per-token head, ± char-CNN features | token classification | token head |
-| Sentiment | encoder + mean pooling + head | sequence classification | head on `<s>` |
-| Normalizer | **character-level encoder–decoder** (Franco → Arabic), beam search k=5 + Egyptian word list | uses the Model 1 normalizer | uses the Model 1 normalizer |
-| Size | 0.5–4 M parameters | 278 M per task | 278 M for both tasks |
+| Idea | attention, multi-head attention, positional encoding, encoder, decoder and masks **written by hand** | pretrained multilingual encoder, one fine-tune per task | **one** shared encoder, two heads, trained on both tasks by alternating batches |
+| Tokenizer | own word + character vocabularies (`<pad>`, `<unk>`, `<s>`, `</s>`) | SentencePiece subwords (first subword labelled) | same as Model 2 |
+| Size | 0.5–1.3M (+4M normalizer) | 278M per task | 278.6M for both |
+
+### Model 1: attention and encoder, written by hand ([`src/m1_transformer.py`](src/m1_transformer.py))
+No `nn.Transformer*` or `nn.MultiheadAttention`; every notebook checks this.
+
+![Attention](reports/figures/arch_attention.png)
+![Model 1 encoder](reports/figures/arch_model1.png)
+
+### The normalizer: a character-level encoder–decoder (same building blocks)
+![Normalizer](reports/figures/arch_normalizer.png)
+
+### Models 2 and 3
+![Models 2 and 3](reports/figures/arch_models23.png)
+
+XLM-R cuts Franco into fragments (2.07 pieces per Franco word vs 1.21 per English word), one reason Franco is the hardest script:
+
+![Tokenizer](reports/figures/shot_tokenizer.png)
+
+---
+
+## Results
+
+| Task (test set) | Model 1 | Model 2 | Model 3 |
+|---|---|---|---|
+| Language ID macro-F1, Haifa test | 0.807 → **0.879** with char features | 0.924 | **0.927** |
+| Language ID macro-F1, challenge set D_synth | 0.696 → 0.834 | 0.905 | **0.930** |
+| Sentiment macro-F1, EESA test (normalization off / on) | 0.736 / 0.759 | 0.840 / **0.851** | 0.837 / 0.840 |
+| Sentiment macro-F1, D_synth (off / on) | 0.574 / 0.589 | – / **0.873** | 0.593 / **0.766** |
+| Training time on a T4 | ~1 min | 3–8 min per task | 14 min for both |
+
+Normalizer (Franco → Arabic, spellings never seen in training): **70.9%** word accuracy on Egyptian test words (beam 5 + word list); the correct spelling is in the top 5 for **88%**.
+
+<table>
+<tr><td><img src="reports/figures/res_lid.png" alt="Language ID"></td><td><img src="reports/figures/res_sentiment.png" alt="Sentiment"></td></tr>
+<tr><td><img src="reports/figures/res_char_ablation.png" alt="Char ablation"></td><td><img src="reports/figures/res_normalizer.png" alt="Normalizer"></td></tr>
+<tr><td><img src="reports/figures/D_synth_lid_by_switch.png" alt="By switch point"></td><td><img src="reports/figures/res_compute.png" alt="Size vs accuracy"></td></tr>
+</table>
+
+![Per-tag F1](reports/figures/res_per_tag.png)
+
+**Takeaways**
+- **Character features are essential for the from-scratch model:** +7.2 macro-F1, all of it on the 31% of words its vocabulary doesn't know (accuracy on them 0.73 → 0.86).
+- **One multitask encoder is as good as two separate ones**, with half the parameters. It's the best language identifier and the best on names.
+- **Normalization barely changes EESA** (only ~5% of its comments contain Franco) **but helps a lot on Franco-heavy text:** Model 3 sentiment 0.59 → 0.77.
+- **The first word after a switch inside a sentence is the hardest position** for every model.
+- Pretraining matters far more for sentiment (meaning) than for language ID (spelling).
+
+### Training curves
+![Model 1 loss curves](reports/figures/M1_loss_curves.png)
+![Model 3 loss curves](reports/figures/M3_loss_curves.png)
+<table><tr>
+<td><img src="reports/figures/M2_run5_curves_lr5e-05.png" alt="XLM-R language ID"></td>
+<td><img src="reports/figures/M1_normalizer_continued.png" alt="Normalizer"></td>
+</tr></table>
+
+### Example outputs (from the executed notebooks)
+![Pipeline](reports/figures/shot_pipeline.png)
+![LID examples](reports/figures/shot_lid_examples.png)
+![Sentiment examples](reports/figures/shot_sentiment_examples.png)
+
+---
 
 ## Data
 
 | Code | Dataset | Used for |
 |---|---|---|
-| A | Haifa Arabizi code-switching corpus (Shehadi & Wintner, 2022): 29.8K tokens, word-level tags | language ID |
-| B | UBC-NLP NileChat Arabizi-Egy (LLM-transliterated Egyptian) joined with its Arabic-script source NileChat LHV-Egy → 469K aligned word pairs | normalizer |
-| B2 | arbml Arabizi_Transliteration (real Franco, Levantine) | normalizer, extra test |
-| C | EESA: Egyptian Arabic–English code-switched YouTube comments | sentiment |
-| C2 | ArSarcasm-v2, Egyptian rows | extra sentiment data (kept: better on C dev) |
-| D_synth | **Synthetic** challenge set: 108 Egyptian code-switched posts (1,070 tokens) **written with an AI assistant** with gold tags, normalized forms and sentiment (`data/annotation/`). Not collected from social media | final test (challenge set) |
-| D | Real posts collected and annotated by the team with [`docs/annotation_guidelines.md`](docs/annotation_guidelines.md); pre-annotated by notebook 08, corrected by hand | final test (when available) |
+| A | Haifa Arabizi code-switching corpus (Shehadi & Wintner, 2022): 29.8K tokens with word-level tags | language ID |
+| B | NileChat Arabizi-Egy **joined with its Arabic-script source** NileChat LHV-Egy and aligned word by word (469K pairs) | normalizer |
+| B2 | arbml Arabizi_Transliteration (real Franco, Levantine) | normalizer test |
+| C / C2 | EESA (Egyptian Arabic–English YouTube comments) / ArSarcasm-v2, Egyptian rows | sentiment |
+| D_synth | **Synthetic** challenge set: 108 Egyptian code-switched posts written with an AI assistant, with gold labels | final test |
 
-Raw and processed data are not in the repo (licences, size). Notebooks 01–02 and 02b rebuild them.
+<table><tr>
+<td><img src="reports/figures/A_haifa_tag_distribution.png" alt="Haifa tags"></td>
+<td><img src="reports/figures/B_normalizer_alignment.png" alt="Aligner"></td>
+</tr></table>
 
-## Results so far (test sets; model selection always on dev)
-
-**Language ID** (A test, token-level macro-F1 over 5 tags)
-
-| Model | macro-F1 | accuracy | F1 arabizi | F1 ne |
-|---|---|---|---|---|
-| Model 1, no char features (run 1) | 0.807 | 0.897 | 0.821 | 0.437 |
-| Model 1, + char-CNN (run 2) | 0.879 | 0.941 | 0.908 | 0.576 |
-| Model 2, XLM-R (run 5) | 0.924 (retrained copy used in the pipeline: 0.913) | 0.960 | 0.932 | 0.754 |
-| Model 3, multitask (run 8) | **0.927** | 0.961 | 0.930 | 0.769 |
-| Model 3, multitask with Arabic cleanup (run 9) | 0.923 | 0.960 | 0.928 | 0.753 |
-
-**Sentiment** (C test, macro-F1; training data C + C2)
-
-| Model | normalization off | normalization on |
-|---|---|---|
-| Model 1 | 0.736 (run 3) | 0.759 (run 4) |
-| Model 2, XLM-R | 0.840 (run 6) | 0.851 (run 7) |
-| Model 3, multitask | 0.837 (run 8) | 0.840 (run 9) |
-
-**Normalizer** (Franco → Arabic, words never seen in training)
-
-| Test set | greedy word accuracy | CER | beam 5 + word list | correct answer in top 5 |
-|---|---|---|---|---|
-| B test (Egyptian) | 0.646 | 0.090 | 0.709 | 0.881 |
-| B2 test (real Franco, Levantine) | 0.530 | 0.143 | 0.558 | 0.814 |
-
-**Synthetic challenge set D_synth** (notebook 09): language ID macro-F1 0.696 / 0.834 / 0.905 / **0.930** (Model 1 no char / + char / Model 2 / Model 3); accuracy on the first word after a switch **within** a sentence 0.63 / 0.84 / 0.86 / 0.89; sentiment macro-F1 Model 1 0.574 → 0.589, Model 2 0.873 (on), Model 3 **0.593 → 0.766** with normalization; normalizer 0.636 word accuracy (64 of 327 Franco words are a standalone `el`, always written `الي`).
-
-Full write-up: [`docs/report.md`](docs/report.md).
-
-**Multitask vs separate (Model 3 vs Model 2).** One shared encoder does both tasks as well as two separate fine-tunes: language ID +1.3 (0.927 vs 0.913 for the retrained run 5), sentiment −0.3 (off) and −1.0 (on), with half the total parameters.
-
-**Ablations.** Char features: +7.2 macro-F1 for Model 1 language ID, all of it on words the vocabulary doesn't know (accuracy on unknown words 0.73 → 0.86). Normalization: +2.3 (Model 1) and +1.1 (XLM-R) on EESA, within run-to-run variation. EESA has Franco in only ~5% of comments, so the self-annotated set D is the real test.
+---
 
 ## Repository
 
 ```
-notebooks/            local notebooks (CPU)
-  01_exploration      datasets A, B, B2, C, C2: quality checks, charts, limitations, preprocessing decisions
-  02_preprocessing    final train/dev/test files (+ preprocessing_log.csv)
-  04_model1_build     step-by-step checks of attention and masks
-collab_notebooks/     Google Colab notebooks (T4 GPU), executed copies with outputs
-  02b  normalizer word pairs (B joined with LHV, consonant-skeleton aligner with 1→2 / 2→1 matches)
-  03   Model 2: XLM-R language ID (run 5) and sentiment (runs 6, C vs C+C2)
-  05   Model 1: language ID ± char features (runs 1, 2), sentiment (run 3), normalizer (run N)
-  06   normalizer continued + frozen, normalization pipeline, runs 4 and 7 (normalization on)
-  07   Model 3 multitask (runs 8, 9) vs Model 2
-  08   live demonstration, Gradio app, pre-annotation of dataset D
-  09   final evaluation on D (synthetic and/or real): language ID by script and switch point, normalization, sentiment off vs on, agreement
-src/
-  m1_transformer.py   Model 1 (all Transformer parts by hand)
-  text_utils.py       cleaning, script detection, Arabic spelling cleanup, dialect markers, Arabic-script English
-  align.py            Franco ↔ Arabic word aligner for the normalizer data
-  pipeline.py         end-to-end inference for the three models (+ ablation variants for evaluation)
-  d_synth.py          builds the synthetic challenge set D_synth from its annotated source text
-app/app.py            Gradio app (analyze with one model, or compare all three)
-docs/                 annotation guidelines for dataset D
-data/annotation/      D_synth (synthetic challenge set: source + posts/tokens CSVs)
-reports/              figures and result tables
+notebooks/          01 exploration · 02 preprocessing · 04 step-by-step attention checks   (local, CPU)
+collab_notebooks/   02b normalizer pairs · 03 Model 2 · 05 Model 1 · 06 normalization runs ·
+                    07 Model 3 · 08 demo + app · 09 final evaluation                       (Colab, executed)
+src/                m1_transformer.py · pipeline.py · text_utils.py · align.py · d_synth.py
+app/app.py          Gradio app
+docs/               report.md · annotation_guidelines.md
+reports/            report.pdf · figures/ · make_figures.py · build_report.py
+data/annotation/    D_synth challenge set
 ```
 
 ## How to run
+1. **Local (CPU, Python 3.10+):** `pip install -r requirements.txt`, then `notebooks/01_exploration` and `02_preprocessing`.
+2. **Google Colab (T4):** put the project at `MyDrive/NLP_final_project/` and run 02b, 03, 05, 06, 07 and 09. Each notebook checks its inputs, skips finished runs and saves to Drive. The gated NileChat data needs the Colab secret `HF_TOKEN`.
+3. **App:** run `collab_notebooks/08_demo_app_colab.ipynb`. It prints a public Gradio link.
 
-1. **Local (CPU, Python 3.10+):** `pip install -r requirements.txt`, then run `notebooks/01_exploration` and `02_preprocessing`.
-2. **Google Colab:** put the project folder at `MyDrive/NLP_final_project/` and run the Colab notebooks in order: 02b (CPU), 03, 05, 06, 07 (T4 GPU). Each notebook checks its inputs first, skips finished runs on restart, writes results to Drive after every run and flushes Drive at the end. The gated NileChat datasets need a Hugging Face token stored as the Colab secret `HF_TOKEN`.
-3. **Demo / app:** run `collab_notebooks/08_demo_app_colab` on Colab. It prints every model's output on example sentences and opens the Gradio app with a public link. Locally: `python -m app.app --root <folder with data/processed and runs>`.
-
-Every run uses seed 42. Test sets are never used for training or for choosing hyperparameters.
+Seed 42 everywhere; test sets are never used for training or model selection.
 
 ## Limitations
-
-- A mixes Egyptian and Levantine Arabizi (~27% of dialect-marked sentences are Levantine), and its `ne` tag comes from a noisy "shared" label.
-- The normalizer is trained on **LLM-transliterated** Franco. Its errors are mostly vowels and similar-sounding letters; Latin-script names that the tagger marks as Franco get "normalized" wrongly.
-- EESA contains very little Franco, so the normalization ablation can only be measured properly on D.
-- D_synth is synthetic: written and labelled with an AI assistant (one set of labels, no inter-annotator agreement). Results on it show behaviour on targeted phenomena (Franco, switch points, names), not performance on real social-media text.
-- Model selection used one seed; differences of 1–2 points on 818 test comments are within run-to-run variation.
+The Haifa data mixes Egyptian and Levantine Arabizi and has noisy name labels. The normalizer learned from LLM-generated Franco, and it always writes a standalone `el` as `الي`. EESA contains little Franco. D_synth is synthetic, with a single set of labels. All results use one seed.

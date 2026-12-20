@@ -25,3 +25,6 @@ data/interim/
 
 # notebooks built for Colab but not run yet (run copies live in collab_notebooks/)
 collab_notebooks/_unrun/
+
+# raw screen recording (the mp4 is committed)
+reports/demo/*.webm

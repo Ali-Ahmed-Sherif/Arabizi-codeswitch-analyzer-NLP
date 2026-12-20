@@ -285,6 +285,8 @@ We built a complete pipeline for Egyptian code-switched text that tags every wor
 
 ## Bonus sections
 
+**Live demonstration.** An 83-second screen recording of the app running the trained models (all three models and the comparison view): https://drive.google.com/file/d/1aJVy1-ZyJfD7GQ0uuLlBVEiJVsTaCXaV/view (also `reports/demo/live_demo.mp4`).
+
 **Interactive application (5.1).** `app/app.py` (Gradio), launched by `collab_notebooks/08_demo_app_colab.ipynb` with a public link. The user types or pastes text, chooses Model 1, 2 or 3 (or compares all three side by side), and sees color-coded language tags per word (hover to see how a word was normalized), the normalized text, the sentiment and its probabilities. It is connected to the real checkpoints through `src/pipeline.py`, and gives feedback on empty or overlong input.
 
 **Synthetic challenge set (related to 5.3).** D_synth (108 posts, 1,070 tokens) was written with an AI assistant to cover targeted phenomena, with gold labels following our annotation guidelines (`docs/annotation_guidelines.md`). It is released in `data/annotation/` and **is not a sample of real social-media text**; a human-collected, double-annotated set (guidelines, pre-annotation tool and agreement computation are ready) would be needed for the dataset-release bonus.
